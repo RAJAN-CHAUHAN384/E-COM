@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYMENT</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+
+    <div id="payment-frame" class="m-2 p-2 border-4 border-solid border-green-300">
+
+        <h1 class="text-xl m-2">PAYMENT</h1>
+
+        <div id="order-summary" class="m-2 p-2 border-2 border-solid"></div>
+
+        <div id="payment-form" class="m-2 p-2 border-2 border-solid flex flex-col gap-2 w-64">
+            <input type="text" id="cardName" placeholder="Name on card" class="border-2 border-solid p-1">
+            <input type="text" id="cardNumber" placeholder="Card number" class="border-2 border-solid p-1">
+            <input type="text" id="cardExpiry" placeholder="MM/YY" class="border-2 border-solid p-1">
+            <input type="text" id="cardCvv" placeholder="CVV" class="border-2 border-solid p-1">
+            <button id="payBtn" class="m-1 p-2 border-2 border-blue-200 bg-yellow-400">PAY NOW</button>
+        </div>
+
+    </div>
+
+    <script src="payment.js"></script>
+</body>
+</html>
