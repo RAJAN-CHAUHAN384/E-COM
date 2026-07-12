@@ -89,6 +89,27 @@ function renderCartItem(product)
   countSpan.innerText = `Count: ${product.count}`;
   countSpan.id = `count-${product.Id}`;
 
+  let countControls = document.createElement("div");
+  countControls.className = "flex items-center gap-2 m-1";
+
+  let decreaseBtn = document.createElement("button");
+  decreaseBtn.innerText = "-";
+  decreaseBtn.className = "px-2 border-2 border-solid";
+  decreaseBtn.addEventListener('click', () => {
+    decreaseCount(product.Id);
+  });
+
+  let increaseBtn = document.createElement("button");
+  increaseBtn.innerText = "+";
+  increaseBtn.className = "px-2 border-2 border-solid";
+  increaseBtn.addEventListener('click', () => {
+    increaseCount(product.Id);
+  });
+
+  countControls.appendChild(decreaseBtn);
+  countControls.appendChild(countSpan);
+  countControls.appendChild(increaseBtn);
+
   let removeFromCart = document.createElement("button")
   removeFromCart.innerText = "REMOVE";
   removeFromCart.className = "m-1 p-1 border-2 border-solid";
@@ -106,6 +127,7 @@ function renderCartItem(product)
   productBox.appendChild(productStock);
   productBox.appendChild(productPrice);
   productBox.appendChild(countSpan);
+  productBox.appendChild(countControls);
   productBox.appendChild(removeFromCart);
   
   cartBox.appendChild(productBox);
@@ -134,6 +156,35 @@ function cartProductFromLocalStorage(products){
   renderCartItem(product);
 
   });
+}
+
+function increaseCount(productId)
+{
+  let product = products.find(p => p.Id === productId);
+  if(!product) return;
+
+  if(product.count >= product.stock){
+    alert("out of stock");
+    return;
+  }
+
+  product.count++;
+  saveToLocalStorage(products);
+  document.getElementById(`count-${productId}`).innerText = `Count: ${product.count}`;
+}
+
+function decreaseCount(productId)
+{
+  let product = products.find(p => p.Id === productId);
+  if(!product) return;
+
+  if(product.count <= 1){
+    return; // won't go below 1, use REMOVE button instead
+  }
+
+  product.count--;
+  saveToLocalStorage(products);
+  document.getElementById(`count-${productId}`).innerText = `Count: ${product.count}`;
 }
 
 let proceedDiv = document.createElement("div");
