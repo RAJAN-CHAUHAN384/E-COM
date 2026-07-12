@@ -157,13 +157,13 @@ function makeProducts(productArray)
 
         let productId = product.id;
 
-       let wishListBtn = document.createElement("button");
+        let wishListBtn = document.createElement("button");
         wishListBtn.className = "m-1 p-2 border-2 border-blue-200 ";
         wishListBtn.id = `wish-${product.id}`;
         wishListBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart-icon lucide-heart"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>'
 
         if(wishList.includes(product.id)){
-            wishListBtn.classList.add("text-red-500");
+            wishListBtn.classList.add("text-red-500","[&>svg]:fill-red-500");
         }
 
         wishListBtn.addEventListener('click', ()=>{
@@ -196,10 +196,10 @@ function productTowishList(product)
 
   if(index === -1){
     wishList.push(product.id);
-    btn.classList.add("text-red-500");
+    btn.classList.add("text-red-500","[&>svg]:fill-red-500");
   } else {
     wishList.splice(index, 1);
-    btn.classList.remove("text-red-500");
+    btn.classList.remove("text-red-500","[&>svg]:fill-red-500");
   }
 
   saveWishListToLocalStorage();
